@@ -1,83 +1,66 @@
 # 📘 Grade Management System: Submission Documentation
 
-This document serves as the formal submission for the Grade Management System project, structured to address all items in the **Quality Standards Checklist**.
+This document serves as the formal submission for the Grade Management System project, structured to address all **Project Requirements** and **Documentation Standards**.
 
 ---
 
-## 1. Project Overview
-The **Grade Management System (GMS)** is a robust Java application designed to automate student academic tracking. 
-- **Goals**: To eliminate manual grading errors and provide instant performance analytics.
-- **Objectives**: 
-  - Provide a secure data entry interface with validation.
-  - Generate automated performance reports and grade distributions.
-  - Ensure data persistence across sessions using flat-file storage.
+## 1. Project Overview and Objectives
+The **Grade Management System (GMS)** is a comprehensive Java application built to automate student academic tracking.
+- **Goal**: To provide a reliable, scalable, and user-friendly academic management solution.
+- **Objectives**:
+  - Implement robust data storage using arrays.
+  - Automate complex grading and performance calculations.
+  - Provide instant search and class-wide reporting.
 
 ---
 
-## 🌟 Project Options Implemented
-This project fulfills all three development tiers requested:
-- **Option 1 (Basic)**: Implemented core student data entry and average calculations.
-- **Option 2 (Standard)**: Implemented letter grade categorization (A-F) and subject reporting.
-- **Option 3 (Advanced)**: Implemented full **File Persistence** (StorageManager) and **Detailed Analytics** (Min/Max marks per subject).
+## 2. Technical Requirements Compliance
+The project satisfies all mandatory technical criteria:
+- **Array-Based Storage**: Marks are stored in fixed-size arrays within the `StudentGrade` class.
+- **Extremum Detection**: Logic implemented to detect the highest and lowest marks per subject.
+- **Validation**: All user inputs are sanitized to prevent crashes or logical errors.
+- **Persistence**: Data is serialized to `sample-data.txt` using the `StorageManager`.
 
 ---
 
-## 2. User Manual
-
-### Navigation
-The system uses a numbered menu system. Enter the digit corresponding to your desired action.
-
-1.  **Add Student Marks**: Enter a student's name and marks for 5 core subjects. 
-    *   *Note: Marks must be between 0 and 100.*
-2.  **View All Students**: Displays a tabular view of all records including individual subject marks and overall averages.
-3.  **Calculate Averages**: Shows a summary list of student averages and their assigned letter grade.
-4.  **Find Top Performers**: Lists students ranked by their average score.
-5.  **Generate Report**: Produces a high-level summary including subject-wise analytics (Avg, High, Low).
-6.  **Exit**: Saves all current session data and closes the app.
+## 3. Application Workflow
+Following the standardized process:
+1.  **Step 1 - Start the Program**: User launches the JAR/Class file.
+2.  **Step 2 - Add Student Records**: User enters names and validates marks for 5 core subjects.
+3.  **Step 3 - Generate Reports**: System calculates Averages, Categories, and Subject-wise Highs/Lows.
+4.  **Step 4 - Exit the Program**: System saves state and terminates safely.
 
 ---
 
-## 3. Setup Instructions
-To install and run this project, follow these steps:
+## 4. Setup and Installation Instructions
 
-### **Step 1: Prerequisites**
-- Ensure you have **JDK 17** or later installed.
+### **Prerequisites**
+- Java JDK 17 or higher.
 
-### **Step 2: Installation**
-1. Extract the project files to a directory.
-2. Open your terminal in that directory.
-
-### **Step 3: Compilation**
+### **Compilation**
 ```bash
 javac src/com/gms/*.java -d bin
 ```
 
-### **Step 4: Running the App**
+### **Running the System**
 ```bash
 java -cp bin com.gms.GradeManagementSystem
 ```
 
 ---
 
-## 4. Code Structure
-```text
-java-GradeManagementSystem/
-├── src/com/gms/
-│   ├── GradeManagementSystem.java  # Main Controller & Menu logic
-│   ├── StudentGrade.java           # Data Model for student records
-│   ├── GradeCalculator.java        # Utility for Math & Grading logic
-│   ├── ReportGenerator.java        # Logic for aggregate reports
-│   └── StorageManager.java         # Data Persistence (File I/O)
-├── bin/                            # Compiled class files
-├── docs/                           # Documentation (This file)
-└── examples/                       # Persistence storage (sample-data.txt)
-```
+## 5. Code Structure Explanation
+- **`GradeManagementSystem.java`**: Main Controller handling the menu and I/O.
+- **`StudentGrade.java`**: Data Model for student profiles.
+- **`GradeCalculator.java`**: Utility for Averages and Grade Categorization.
+- **`ReportGenerator.java`**: Logic for generating class-wide performance reports.
+- **`StorageManager.java`**: Persistence logic for CSV-based file handling.
 
 ---
 
-## 5. Visual Documentation (UI Output)
+## 6. Visual Documentation (Screenshots Representations)
 
-### **Main Menu View**
+### **Main Menu**
 ```text
 === GRADE MANAGEMENT SYSTEM ===
 1. Add Student Marks
@@ -85,49 +68,33 @@ java-GradeManagementSystem/
 3. Calculate Averages
 4. Find Top Performers
 5. Generate Report
-6. Exit
+6. Search Student
+7. Exit
 ```
 
-### **View All Students (Table Output)**
-```text
-=== ALL STUDENTS ===
-Student Name       Math       Science    English    History    Computer   Average   
---------------------------------------------------------------------------------
-Alice Johnson      92.00      88.00      95.00      78.00      91.00      88.80     
-```
-
-### **Student Averages View**
-```text
---- STUDENT AVERAGES ---
-Alice Johnson      : Average = 88.80 , Grade = A
-Bob Wilson         : Average = 84.20 , Grade = A
-```
-
-### **Top Performers View**
-```text
-=== TOP PERFORMERS ===
-1. Alice - Avg. - 92.00
-2. Jayank - Avg. - 89.00
-```
+### **Grade Calculation Scale**
+| Average Marks | Grade |
+| :--- | :--- |
+| 90 – 100 | A+ |
+| 80 – 89 | A |
+| 70 – 79 | B |
+| 60 – 69 | C |
+| 50 – 59 | D |
+| Below 50 | F |
 
 ---
 
-## 6. Technical Details
-- **Data Model**: `StudentGrade` stores a `String name` and `double[] marks`.
-- **Calculations**: `GradeCalculator` handles mathematical averages and categorical grading logic.
-- **Persistence**: `StorageManager` implements CSV-based serialization for session recovery.
+## 7. Advantages and Limitations
 
----
+### **Advantages**
+- Modular and easy-to-maintain code.
+- Reliable input validation.
+- Persistent storage for long-term tracking.
 
-## 7. Testing Evidence
-
-| Test Category | Test Case | Expected Result | Status |
-| :--- | :--- | :--- | :--- |
-| **Validation** | Mark = 150 | Rejected; prompt for range 0-100 | ✅ Passed |
-| **Type Safety** | Enter "nine" for a mark | Caught exception; prompt for number | ✅ Passed |
-| **Persistence** | Reload data | Student names and marks load correctly | ✅ Passed |
-| **Analytics** | Report Generation | Shows subject-wise Avg, High, and Low | ✅ Passed |
-| **Top Performers** | Choice 4 | Shows names with ' - Avg. - ' format | ✅ Passed |
+### **Limitations**
+- Console-based interface (CLI).
+- Fixed number of subjects (5).
+- No external database integration.
 
 ---
 *End of Submission Documentation*

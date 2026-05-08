@@ -54,12 +54,13 @@ public class GradeManagementSystem {
         while (true) {
             System.out.print("Enter Student Name: ");
             name = scanner.nextLine().trim();
-            if (!name.isEmpty()) break;
+            if (!name.isEmpty())
+                break;
             System.out.println("❌ Name cannot be empty!");
         }
 
         double[] marks = new double[5];
-        String[] subjects = {"Mathematics", "Science", "English", "History", "Computer"};
+        String[] subjects = { "Mathematics", "Science", "English", "History", "Computer" };
 
         System.out.println("\nEnter marks for 5 subjects (out of 100):");
 
@@ -117,8 +118,7 @@ public class GradeManagementSystem {
         ArrayList<StudentGrade> sortedList = new ArrayList<>(students);
         sortedList.sort((a, b) -> Double.compare(
                 GradeCalculator.calculateAverage(b.getMarks()),
-                GradeCalculator.calculateAverage(a.getMarks())
-        ));
+                GradeCalculator.calculateAverage(a.getMarks())));
 
         System.out.println("\n=== TOP PERFORMERS ===");
         for (int i = 0; i < Math.min(sortedList.size(), 5); i++) {
@@ -132,7 +132,8 @@ public class GradeManagementSystem {
         while (true) {
             try {
                 int input = Integer.parseInt(scanner.nextLine());
-                if (input >= min && input <= max) return input;
+                if (input >= min && input <= max)
+                    return input;
                 System.out.printf("❌ Please enter a number between %d and %d: ", min, max);
             } catch (NumberFormatException e) {
                 System.out.print("❌ Invalid input. Enter a number: ");
@@ -145,7 +146,8 @@ public class GradeManagementSystem {
             System.out.print(prompt);
             try {
                 double input = Double.parseDouble(scanner.nextLine());
-                if (input >= min && input <= max) return input;
+                if (input >= min && input <= max)
+                    return input;
                 System.out.printf("❌ Mark must be between %.1f and %.1f. Try again.\n", min, max);
             } catch (NumberFormatException e) {
                 System.out.println("❌ Invalid input. Please enter a decimal number.");
